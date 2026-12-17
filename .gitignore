@@ -1,0 +1,102 @@
+# Visual Studio / Rider
+.vs/
+.idea/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.sln.iml
+*.pidb
+*.svclog
+*.vspscc
+
+
+# .NET / C#
+[Bb]in/
+[Oo]bj/
+out/
+Release/
+Debug/
+publish/
+TestResults/
+*.trx
+*.coverage
+coverage/
+coverage.*
+project.lock.json
+project.fragment.lock.json
+*.nupkg
+*.snupkg
+*.dbmdl
+*.pdb
+*.mdb
+*.pfx
+*.publishsettings
+.dotnet_tooling/
+scratch/
+.glyphshell/
+
+# Generated artifact trees
+artifacts/
+**/artifacts/
+vendor/
+
+# Provisional third-party tooling (vendored scapy, ADCSIssuer, CertSigner, etc.).
+# Not part of the TLS library source; kept locally for reference and future tooling.
+Provisional/
+BertAnalysis/
+corpus/
+models/
+UIS/scratch/
+.dotnet-cli-home/
+.gemini/reasoning-artifacts/
+.gemini/recordings/
+.gemini/events/
+.gemini/preflight-evidence/
+
+
+# NuGet / packages
+packages/
+**/packages/
+*.patch
+*.rej
+
+# Node / npm / pnpm / yarn
+node_modules/
+.npm/
+.pnpm-store/
+.yarn/
+.parcel-cache/
+dist/
+bundle/
+vite.svg
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Logs and temp files
+*.log
+*.tmp
+*.temp
+*.cache
+*.stackdump
+
+# Environment / secrets
+.env
+.env.*
+secrets.json
+*.local
+
+# OS generated files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+$RECYCLE.BIN/
+
+# Docker / misc
+docker-compose.override.yml
+docker-compose.*.yml
+*.vsix
