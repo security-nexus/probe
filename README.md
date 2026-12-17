@@ -28,6 +28,10 @@ Invoke-TlsVulnerabilityScan -TargetHost example.com -IncludeCertificates
 - [`walkthrough.md`](walkthrough.md) — user guide: the module's exported commands and the standalone PowerShell scripts.
 - [`architecture_map.md`](architecture_map.md) — the living roadmap (sections 12–17), distinguishing implemented code from future design blueprints.
 
+## License
+
+`probe` is available under the [probe Public License 1.0](LICENSE.txt), adapted from the Glyphshell.Numerics Public License 1.0. It grants the uses specified in that license, including government functions, education, research, noncommercial activity, and a limited internal company evaluation. Other commercial uses require a separate written license.
+
 ## Layout
 
 - `src/probe.Core/` — the implementation surface (`Crypto/`, `Offensive/`, `Reconnaissance/`, `Policy/`, `Scanning/`, `Ech/`, `RawIp/`, `Transport/`, `Data/`, `Workflow/`, `Heuristics/`).
