@@ -1,7 +1,7 @@
 # probe
 
 <p align="center">
-  <img src="assets/probe.svg" alt="probe repository card" width="640">
+  <img src="assets/probe.svg" alt="probe repository card" width="960">
 </p>
 
 A C# reconnaissance / offensive TLS library (`src/probe.Core`) plus a PowerShell wrapper (`probeEngine.psm1`). It speaks raw TLS 1.3 and TLS 1.2 over `TcpClient` (no `SslStream`), with a full handshake, key schedule, record layer, direct ASN.1 certificate parsing, and recon/offensive checkers on top.
