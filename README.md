@@ -4,19 +4,19 @@
   <img src="assets/probe.svg" alt="probe repository card" width="960">
 </p>
 
-A C# TLS diagnostics, reconnaissance, and security-testing library (`src/probe.Core`) with a PowerShell wrapper (`probeEngine.psm1`). Its raw TLS engine uses `TcpClient` for TLS 1.3 and supported TLS 1.2 handshakes, key derivation, record parsing, and certificate inspection. Separate `SslStream` diagnostics show how the platform TLS client handles the same endpoint.
+A C# toolkit for building TLS handshakes and raw IP probes, with a PowerShell module for diagnostics, reconnaissance, and security testing. The core combines a programmable TLS client, platform TLS comparisons, focused security checks, packet experiments, and multi-target scan orchestration.
 
 ## What the C# core does
 
 | Area | Capabilities |
 | --- | --- |
-| TLS and certificates | Custom ClientHello profiles, TLS 1.3 and supported TLS 1.2 handshakes, HRR, key derivation, record parsing, certificate and OCSP inspection, ECH, STARTTLS upgrades, and [defensive diagnostic recipes](docs/defensive-recipes.md). |
-| Diagnostics and security checks | Cipher and protocol checks, JA3/JA4, cross-profile response differences, policy rules, server-stack hints, timing, entropy, [focused security checkers and C# recipes](docs/offensive-recipes.md), and controlled multi-target scans. |
-| Network reconnaissance | IPv4 route tracing, [firewalking and gateway port sweeps](docs/network-reconnaissance.md), IP protocol sweeps, encapsulated probes, packet mutations, and optional Npcap frame injection. Gateway ACL labels are provisional; see the [interpretation limits](docs/network-reconnaissance.md#interpretation-limits). |
+| Raw TLS engine | Build custom ClientHello profiles and extensions; run TLS 1.3 handshakes with HRR continuation, key derivation, encrypted record parsing, session tickets, and 0-RTT probes; run supported TLS 1.2 ECDHE/AES-GCM handshakes and custom message workflows. |
+| Platform and certificate diagnostics | Compare raw results with `SslStream` protocol and ALPN probes; inspect certificates, OCSP, web requests, policy rules, ECH, and STARTTLS upgrades. See [defensive diagnostic recipes](docs/defensive-recipes.md). |
+| Security checks | Sweep ciphers and test heartbeat bounds, downgrade, renegotiation, compression, CCS injection, 0-RTT replay, RSA/CBC oracle behavior, ticket boundaries, cross-protocol responses, and ECDSA nonce reuse. See [security check recipes](docs/offensive-recipes.md). |
+| Network reconnaissance | Trace IPv4 routes; run [firewalking and gateway port sweeps](docs/network-reconnaissance.md), IP protocol sweeps, IP-in-IP/GRE probes, packet mutations, and optional Npcap frame injection with a selected source address. |
+| Analysis and orchestration | Compute JA3/JA4 fingerprints, compare ClientHello responses, analyze timing and server randoms, rank server-stack candidates, and run selected checks across targets with concurrency, allowlists, audit logs, and JSON/SARIF reports. |
 
 The [C# codebase guide](docs/csharp-codebase.md) maps these capabilities to their classes, result types, and PowerShell commands.
-
-Results describe what each probe observed. A raw ServerHello is not a completed handshake, raw Finished verification is not certificate trust validation, and a timeout does not prove filtering. The guides explain these limits beside the relevant checks.
 
 ## Requirements
 
@@ -46,7 +46,7 @@ Invoke-TlsVulnerabilityScan -TargetHost example.com -IncludeCertificates
 - [`docs/csharp-codebase.md`](docs/csharp-codebase.md) — implementation map and entry points for the C# library.
 - [`docs/defensive-recipes.md`](docs/defensive-recipes.md) — platform TLS, certificate, policy, ECH, and STARTTLS diagnostics with C# examples.
 - [`docs/offensive-recipes.md`](docs/offensive-recipes.md) — security checker catalog, scan orchestration, and C# examples.
-- [`docs/network-reconnaissance.md`](docs/network-reconnaissance.md) — firewalking, raw packet capabilities, and interpretation limits.
+- [`docs/network-reconnaissance.md`](docs/network-reconnaissance.md) — firewalking, protocol sweeps, encapsulated probes, and packet construction.
 - [`walkthrough.md`](walkthrough.md) — user guide: the module's exported commands and the standalone PowerShell scripts.
 - [`architecture_map.md`](architecture_map.md) — the living roadmap (sections 12–17), distinguishing implemented code from future design blueprints.
 
