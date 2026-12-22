@@ -8,6 +8,8 @@ This repo now uses a split model:
 
 The scripts below are still useful, but most TLS and certificate logic now lives in the C# core instead of being duplicated inside each script.
 
+For the implementation behind these commands, start with the [C# codebase guide](docs/csharp-codebase.md). The [defensive diagnostics](docs/defensive-recipes.md) and [security check recipes](docs/offensive-recipes.md) show C# orchestration and examples. The [network reconnaissance guide](docs/network-reconnaissance.md) covers the firewalking and raw IP classes, including limits on their gateway ACL verdicts.
+
 Runtime requirement:
 
 - Use `pwsh` / PowerShell 7+ for the module-backed scripts. Windows PowerShell 5.1 cannot load the `net8.0` `probe.Core.dll`.
@@ -323,6 +325,7 @@ Use this when:
 Purpose:
 
 - Collects route, traceroute, PMTU, Nmap, Nping, protocol-sweep, and firewalking diagnostics.
+- The C# firewalk API also exposes TTL tracing, gateway port sweeps, encapsulated probes, and source-route comparisons independently of this script; see [network reconnaissance](docs/network-reconnaissance.md).
 
 Example commands:
 
