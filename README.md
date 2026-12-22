@@ -4,7 +4,7 @@
   <img src="assets/probe.svg" alt="probe repository card" width="960">
 </p>
 
-A C# reconnaissance / offensive TLS library (`src/probe.Core`) plus a PowerShell wrapper (`probeEngine.psm1`). It speaks raw TLS 1.3 and TLS 1.2 over `TcpClient` (no `SslStream`), with a full handshake, key schedule, record layer, direct ASN.1 certificate parsing, and recon/offensive checkers on top.
+A C# TLS diagnostics, reconnaissance, and security-testing library (`src/probe.Core`) with a PowerShell wrapper (`probeEngine.psm1`). Its raw TLS engine uses `TcpClient` for TLS 1.3 and supported TLS 1.2 handshakes, key derivation, record parsing, and certificate inspection. Separate `SslStream` diagnostics show how the platform TLS client handles the same endpoint.
 
 ## What the C# core does
 
@@ -15,6 +15,8 @@ A C# reconnaissance / offensive TLS library (`src/probe.Core`) plus a PowerShell
 | Network reconnaissance | IPv4 route tracing, [firewalking and gateway port sweeps](docs/network-reconnaissance.md), IP protocol sweeps, encapsulated probes, packet mutations, and optional Npcap frame injection. Gateway ACL labels are provisional; see the [interpretation limits](docs/network-reconnaissance.md#interpretation-limits). |
 
 The [C# codebase guide](docs/csharp-codebase.md) maps these capabilities to their classes, result types, and PowerShell commands.
+
+Results describe what each probe observed. A raw ServerHello is not a completed handshake, raw Finished verification is not certificate trust validation, and a timeout does not prove filtering. The guides explain these limits beside the relevant checks.
 
 ## Requirements
 
@@ -34,6 +36,7 @@ dotnet run --project tests\probe.Core.Checks -c Release
 pwsh
 Import-Module .\probeEngine.psm1 -Force
 New-TlsProfile -Preset Chrome -Sni example.com
+Invoke-TlsSslHandshakeProbe -TargetHost example.com -AllowedProtocols Tls13
 Invoke-TlsCipherSweep -TargetHost example.com
 Invoke-TlsVulnerabilityScan -TargetHost example.com -IncludeCertificates
 ```
